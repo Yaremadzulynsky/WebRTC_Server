@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Stream Viewer - WebRTC Playback</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 24px;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      h1 {
+        margin-bottom: 8px;
+      }
+      .panel {
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid #1e293b;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      label {
+        display: block;
+        margin-bottom: 8px;
+      }
+      input,
+      button {
+        padding: 8px 12px;
+        border-radius: 4px;
+        border: 1px solid #1e293b;
+        background: #1e293b;
+        color: #e2e8f0;
+      }
+      button {
+        cursor: pointer;
+        margin-right: 8px;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .video-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .video-card {
+        background: #1f2937;
+        border-radius: 8px;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .video-label {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .video-card video {
+        width: 100%;
+        border-radius: 4px;
+        background: #0f172a;
+        max-height: 200px;
+        object-fit: cover;
+      }
+      pre {
+        background: #111827;
+        padding: 12px;
+        border-radius: 6px;
+        max-height: 200px;
+        overflow: auto;
+        font-size: 12px;
+      }
+      .status {
+        font-family: monospace;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Stream Viewer</h1>
+    <p>Use this page to connect to the publisher and view the stream.</p>
+
+    <div class="panel">
+      <label>
+        Room name
+        <input id="room" placeholder="test-room" />
+      </label>
+      <label>
+        Signaling host (defaults to current hostname)
+        <input id="signaling-host" placeholder="localhost" />
+      </label>
+      <label>
+        Signaling port
+        <input id="signaling-port" type="number" value="7000" />
+      </label>
+      <button id="connect">Connect</button>
+      <button id="disconnect" disabled>Disconnect</button>
+      <span id="connection-state"></span>
+    </div>
+
+    <div class="panel">
+      <h2>Streams</h2>
+      <div id="remoteVideos" class="video-grid"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Events</h2>
+      <pre id="eventLog" class="status"></pre>
+    </div>
+
+    <script src="playback.js" type="module"></script>
+  </body>
+</html>

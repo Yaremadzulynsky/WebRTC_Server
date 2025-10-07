@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Device Capture - WebRTC Publisher</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 24px;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      h1 {
+        margin-bottom: 8px;
+      }
+      .panel {
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid #1e293b;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      label {
+        display: block;
+        margin-bottom: 8px;
+      }
+      input,
+      select,
+      button {
+        padding: 8px 12px;
+        border-radius: 4px;
+        border: 1px solid #1e293b;
+        background: #1e293b;
+        color: #e2e8f0;
+      }
+      button {
+        cursor: pointer;
+        margin-right: 8px;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      video {
+        width: 100%;
+        max-width: 420px;
+        border-radius: 8px;
+        background: #475569;
+      }
+      pre {
+        background: #111827;
+        padding: 12px;
+        border-radius: 6px;
+        max-height: 200px;
+        overflow: auto;
+        font-size: 12px;
+      }
+      .status {
+        font-family: monospace;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Device Capture - Publisher</h1>
+    <p>Use this page on the device under test to publish its camera stream.</p>
+
+    <div class="panel">
+      <label>
+        Room name
+        <input id="room" placeholder="test-room" />
+      </label>
+      <label>
+        Signaling host (defaults to current hostname)
+        <input id="signaling-host" placeholder="localhost" />
+      </label>
+      <label>
+        Signaling port
+        <input id="signaling-port" type="number" value="7000" />
+      </label>
+      <button id="start">Start Capture</button>
+      <button id="stop" disabled>Stop</button>
+      <span id="connection-state"></span>
+    </div>
+
+    <div class="panel">
+      <h2>Preview</h2>
+      <video id="localVideo" playsinline autoplay muted></video>
+    </div>
+
+    <div class="panel">
+      <h2>Events</h2>
+      <pre id="eventLog" class="status"></pre>
+    </div>
+
+    <script src="capture.js" type="module"></script>
+  </body>
+</html>
